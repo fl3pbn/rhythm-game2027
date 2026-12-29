@@ -1,0 +1,87 @@
+:root {
+  color-scheme: dark;
+  --bg: #46494e;
+  --ink: #d1d0c5;
+  --yellow: #e2b714;
+  box-sizing: border-box;
+  padding: env(safe-area-inset-top, 0) 0 env(safe-area-inset-bottom, 0);
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    16px/1.6 system-ui,
+    sans-serif;
+}
+main {
+  max-width: 520px;
+  margin: auto;
+  padding: 16px;
+}
+h1 {
+  font-size: 1.3rem;
+  margin: 0;
+}
+canvas {
+  width: 100%;
+  display: block;
+}
+button {
+  width: 100%;
+  margin: 6px 0;
+  padding: 8px;
+  font: inherit;
+  font-weight: 700;
+  color: var(--ink);
+  background: none;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+}
+#go {
+  background: var(--yellow);
+  border-color: var(--yellow);
+  color: var(--bg);
+  font-size: 1.2rem;
+}
+label {
+  display: block;
+  margin-top: 10px;
+}
+input[type="range"] {
+  width: 100%;
+}
+#kinds {
+  display: flex;
+  gap: 8px;
+}
+#kinds [aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--bg);
+}
+h1 {
+  color: #f2f1ec;
+  letter-spacing: 0.08em;
+}
+#kinds button,
+#tap {
+  border-color: transparent;
+  background: #3b3e43;
+}
+#kinds [aria-pressed="true"] {
+  background: #3b3e43;
+  color: var(--yellow);
+  border-color: var(--yellow);
+}
+label {
+  color: #b9bbbd;
+}
+input {
+  accent-color: #8f9296;
+}
+footer {
+  margin-top: 28px;
+  text-align: center;
+  font-size: 0.75rem;
+  color: #b9bbbd;
+}
