@@ -76,7 +76,7 @@ function schedule() {
 /* ===== 3. 判定とマイク ===== */
 function strike(t) {
   if (!running) return;
-  const time = t - $("off").value / 1000,
+  const time = t,
     u = (time - t0) / spb;
   let k = Math.round(u * 2) / 2; // 近い半拍
   if (k % 1 && !isDouble(Math.floor(k))) k = Math.round(u);
@@ -122,7 +122,7 @@ async function openMic() {
     $("msg").textContent = "";
   } catch (e) {
     $("msg").textContent =
-      "ここではマイクが使えません。SafariかChromeで開いて許可するか、タップで試してください。";
+      "ここではマイクが使えません。SafariかChromeで開いて、マイクを許可してください。";
   }
 }
 function closeMic() {
@@ -171,12 +171,11 @@ function stop() {
   $("go").textContent = "始める";
 }
 $("go").onclick = () => (running ? stop() : start());
-$("tap").onpointerdown = () => ac && strike(ac.currentTime);
 $("bpm").oninput = (e) => {
   $("bv").textContent = e.target.value;
   if (running) stop();
 };
-$("off").oninput = (e) => ($("ov").textContent = e.target.value);
+// $("off").oninput = (e) => ($("ov").textContent = e.target.value);
 
 /* ===== 5. 箱を描く ===== */
 const g = $("cv").getContext("2d"),

@@ -9,7 +9,7 @@
     <title>COMPÁS FLAMENCO</title>
     <meta
       name="description"
-      content="無料のWebメトロノーム。足踏み音をスマホに拾わせて練習できるアプリです。"
+      content="無料のWebメトロノーム。足の音をスマホやPCへ聞かせて練習できるアプリです。"
     />
     <meta property="og:title" content="COMPÁS FLAMENCO" />
     <meta
@@ -28,14 +28,13 @@
       </div>
       <canvas id="cv" width="1000" height="600"></canvas>
       <button id="go">スタート</button>
-      <button id="tap">画面タップ（マイクなしの場合）</button>
       <div id="msg"></div>
       <label
         >テンポ <b id="bv">80</b
         ><input id="bpm" type="range" min="50" max="160" value="80"
       /></label>
       <label><input id="click" type="checkbox" checked /> メトロノーム音</label>
-      <label
+      <!-- <label
         >判定の調整 <b id="ov">0</b>ミリ秒（遅れるなら右へ）<input
           id="off"
           type="range"
@@ -43,7 +42,7 @@
           max="400"
           step="10"
           value="0"
-      /></label>
+      /></label> -->
       <footer>v2.0 · Hecho con compás</footer>
     </main>
     <script src="script.js"></script>
