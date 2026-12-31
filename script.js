@@ -4,8 +4,8 @@ const $ = (id) => document.getElementById(id);
 // beats:1コンパスの拍数 perFace:1面の拍数 golpe:打つ拍 accent:高い音の拍
 // gap:マスの間隔 size:マスの半径
 const RHYTHMS = {
-  // 基礎：1コンパス目は1回打ち、2コンパス目は二度打ち。countは数字の折り返し
-  basic: {
+  // 4拍子：1コンパス目は1回打ち、2コンパス目は二度打ち。countは数字の折り返し
+  4: {
     beats: 8,
     perFace: 4,
     count: 4,
@@ -15,13 +15,14 @@ const RHYTHMS = {
     gap: 0.2,
     size: 0.08,
   },
-  8: {
-    beats: 8,
-    perFace: 4,
-    golpe: new Set([1, 2, 3, 5, 6, 7]),
-    accent: [0, 4],
-    gap: 0.2,
-    size: 0.08,
+  // 6拍子：1と4を打つ（コードでは0始まりなので0と3）
+  6: {
+    beats: 6,
+    perFace: 6,
+    golpe: new Set([0, 3]),
+    accent: [0, 3],
+    gap: 0.128,
+    size: 0.058,
   },
   12: {
     beats: 12,
@@ -370,7 +371,7 @@ for (const k in RHYTHMS)
     useRhythm(k);
     results.length = 0;
   };
-useRhythm("basic");
+useRhythm(4);
 
 /* ===== 6. 毎フレームの動き ===== */
 let angle = 90,
