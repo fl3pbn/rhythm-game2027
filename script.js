@@ -94,15 +94,13 @@ function strike(t) {
 let stream, node;
 async function openMic() {
   try {
-    stream =
-      stream ||
-      (await navigator.mediaDevices.getUserMedia({
-        audio: {
-          echoCancellation: false,
-          noiseSuppression: false,
-          autoGainControl: false,
-        },
-      }));
+    stream = await navigator.mediaDevices.getUserMedia({
+      audio: {
+        echoCancellation: false,
+        noiseSuppression: false,
+        autoGainControl: false,
+      },
+    });
     node = ac.createScriptProcessor(512, 1, 1);
     let floor = 0.005,
       last = 0;
@@ -127,7 +125,8 @@ async function openMic() {
 }
 function closeMic() {
   if (node) node.onaudioprocess = null;
-  node = null;
+  if (stream) stream.getTracks().forEach((t) => t.stop());
+  node = stream = null;
 }
 
 /* ===== 4. 開始と停止 ===== */
