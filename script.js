@@ -404,7 +404,7 @@ function draw() {
   counting = false;
 
   const countDown = running && x < 0;
-  $("count").hidden = !countDown;
+  $("count").hidden = !countDown || x > -0.5;
   if (countDown) $("count").textContent = Math.min(3, Math.ceil(-x));
   spots = [];
   g.clearRect(0, 0, 1000, 600);
