@@ -26,7 +26,7 @@ h1 {
 canvas {
   width: 100%;
   display: block;
-  margin: 80px 0px;
+  margin: 40px 0px;
 }
 button {
   width: 100%;
@@ -85,4 +85,43 @@ footer {
   text-align: center;
   font-size: 0.75rem;
   color: #b9bbbd;
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+  main {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(200px, 1fr);
+    grid-template-rows: repeat(9, auto) 1fr;
+    column-gap: 16px;
+    max-width: none;
+    padding: 8px max(12px, env(safe-area-inset-right)) 8px
+      max(12px, env(safe-area-inset-left));
+  }
+  main > * {
+    grid-column: 2;
+  }
+  main > canvas {
+    grid-column: 1;
+    grid-row: 1 / -1;
+    align-self: start;
+    position: sticky;
+    top: 8px;
+  }
+  h1 {
+    font-size: 1rem;
+  }
+  button {
+    margin: 3px 0;
+    padding: 4px;
+  }
+  #go {
+    font-size: 1rem;
+  }
+  label {
+    margin-top: 4px;
+    font-size: 0.8rem;
+  }
+  footer {
+    margin-top: 8px;
+  }
 }

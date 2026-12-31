@@ -94,13 +94,15 @@ function strike(t) {
 let stream, node;
 async function openMic() {
   try {
-    stream = await navigator.mediaDevices.getUserMedia({
-      audio: {
-        echoCancellation: false,
-        noiseSuppression: false,
-        autoGainControl: false,
-      },
-    });
+    stream =
+      stream ||
+      (await navigator.mediaDevices.getUserMedia({
+        audio: {
+          echoCancellation: false,
+          noiseSuppression: false,
+          autoGainControl: false,
+        },
+      }));
     node = ac.createScriptProcessor(512, 1, 1);
     let floor = 0.005,
       last = 0;
@@ -125,11 +127,24 @@ async function openMic() {
 }
 function closeMic() {
   if (node) node.onaudioprocess = null;
-  if (stream) stream.getTracks().forEach((t) => t.stop());
-  node = stream = null;
+  node = null;
 }
 
 /* ===== 4. 開始と停止 ===== */
+let wakeLock;
+async function keepAwake() {
+  try {
+    wakeLock = await navigator.wakeLock.request("screen");
+  } catch (e) {}
+}
+function allowSleep() {
+  if (wakeLock) wakeLock.release().catch(() => {});
+  wakeLock = null;
+}
+document.addEventListener("visibilitychange", () => {
+  if (running && document.visibilityState === "visible") keepAwake();
+});
+
 async function start() {
   $("go").disabled = true;
   ac = new (window.AudioContext || window.webkitAudioContext)();
@@ -142,12 +157,14 @@ async function start() {
   results.length = 0;
   shownTurn = -1;
   running = true;
+  keepAwake();
   timer = setInterval(schedule, 25);
   $("go").textContent = "止める";
   $("go").disabled = false;
 }
 function stop() {
   running = false;
+  allowSleep();
   clearInterval(timer);
   closeMic();
   ac.close();
