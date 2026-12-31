@@ -150,8 +150,8 @@ async function start() {
   ac.resume();
   await openMic();
   spb = 60 / $("bpm").value;
-  next = -perFace; // 1面ぶん数えてから始まる
-  t0 = ac.currentTime + 0.3 + perFace * spb;
+  next = -3; // 1面ぶん数えてから始まる
+  t0 = ac.currentTime + 0.3 + 3 * spb;
   hits.clear();
   results.length = 0;
   shownTurn = -1;
@@ -392,25 +392,19 @@ function rotate(target, ms) {
 }
 function draw() {
   const x = running ? (ac.currentTime - t0) / spb : 0; // 今が何拍目か
-  const cur =
-    !running || x < -perFace
-      ? -1
-      : x < 0
-        ? cellCount + Math.floor(x)
-        : Math.floor(x) % cellCount;
-  const turn = running ? Math.floor((x + (x < 0 ? 1 : 0.8)) / perFace) : -1; // 少し早めに回り始める
+  const cur = !running || x < 0 ? -1 : Math.floor(x) % cellCount;
+  const turn = running && x > 0 ? Math.floor((x + 0.8) / perFace) : 0;
   if (turn !== shownTurn) {
-    // 裏に回る面の判定を消す
     shownTurn = turn;
     const f = (turn + 6) % 4;
     for (let j = 0; j < perFace; j++) delete results[f * perFace + j];
   }
-  const spin = running && turn >= 0 ? 360 : 0; // 始まりは1回転多く回る
-  rotate(
-    -90 * turn - spin,
-    running ? (turn === 0 && x < perFace ? 600 : 450) : 0,
-  );
-  counting = !running || x < 0; // 始まる前は手前の面を大きい丸にする
+  rotate(-90 * turn, running ? 450 : 0);
+  counting = false;
+
+  const countDown = running && x < 0;
+  $("count").hidden = !countDown;
+  if (countDown) $("count").textContent = Math.min(3, Math.ceil(-x));
   spots = [];
   g.clearRect(0, 0, 1000, 600);
   walls(false, angle);
