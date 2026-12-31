@@ -65,11 +65,15 @@ function beep(t, freq, volume = 0.3) {
 }
 function schedule() {
   while (t0 + next * spb < ac.currentTime + 0.15) {
-    // 始まる前のカウント（next<0）は無音
     if (next >= 0 && $("click").checked) {
-      beep(t0 + next * spb, rhythm.accent.includes(next % beats) ? 1500 : 900);
-      if (isDouble(next)) beep(t0 + (next + 0.5) * spb, 700, 0.18); // 裏の音
+      // 本編：アクセントは低い「ボン」、ほかは「ポ」
+      const isAccent = rhythm.accent.includes(next % beats);
+      if (isAccent) beep(t0 + next * spb, 450, 0.7);
+      else beep(t0 + next * spb, 900);
+      if (isDouble(next)) beep(t0 + (next + 0.5) * spb, 900); // 裏の音
     }
+    // 始まる前のカウント（3・2・1）は高めの「ピ」
+    if (next < 0 && $("click").checked) beep(t0 + next * spb, 1200);
     next++;
   }
 }
@@ -184,7 +188,7 @@ const TILT_C = Math.cos(25 * RAD),
   TILT_S = Math.sin(25 * RAD);
 const WALL = ["rgba(140,144,150,.45)", "rgba(47,110,175,.65)"]; // 奇数・偶数コンパス
 const LID = ["rgba(140,144,150,.4)", "rgba(47,110,175,.55)"];
-const RESULT = { ok: "#e2b714", early: "#56b4e9", late: "#d55e00" };
+const RESULT = { ok: "#009e73", early: "#56b4e9", late: "#d55e00" };
 const compasOfFace = (f) => Math.floor((f * perFace) / beats) % 2;
 
 // 3次元の点を、角度aだけ回して画面の座標にする
